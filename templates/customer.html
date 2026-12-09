@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer {{ cid }}</title>
+    <style>
+        body { font-family: Arial; margin: 30px; }
+        table { border-collapse: collapse; margin-bottom: 20px; }
+        th, td { border: 1px solid #999; padding: 5px 10px; }
+        th { background: #ddd; text-align: left; }
+    </style>
+</head>
+<body>
+    <a href="/">&larr; back</a>
+    <h2>Customer {{ cid }}</h2>
+    <table>
+        {% for k, v in info %}
+        <tr><th>{{ k }}</th><td>{{ v }}</td></tr>
+        {% endfor %}
+    </table>
+
+    <h3>Predictions</h3>
+    <table>
+        <tr><th>Run</th><th>Probability</th><th>Predicted</th><th>Risk</th><th>Date</th></tr>
+        {% for p in preds %}
+        <tr><td>{{ p[0] }}</td><td>{{ p[1] }}</td><td>{{ p[2] }}</td><td>{{ p[3] }}</td>
+            <td>{{ p[4].strftime('%Y-%m-%d %H:%M') }}</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

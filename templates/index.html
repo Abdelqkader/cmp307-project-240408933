@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Churn Prediction</title>
+    <style>
+        body { font-family: Arial; margin: 30px; }
+        table { border-collapse: collapse; }
+        th, td { border: 1px solid #999; padding: 5px 10px; }
+        th { background: #ddd; }
+        .High { color: red; font-weight: bold; }
+        .Medium { color: orange; }
+        .Low { color: green; }
+    </style>
+</head>
+<body>
+    <h1>Customer Churn Prediction</h1>
+
+    <h3>Last model run (#{{ run[0] }} - {{ run[1] }})</h3>
+    <p>
+        Accuracy: {{ run[2] }} &nbsp;|&nbsp; Precision: {{ run[3] }} &nbsp;|&nbsp;
+        Recall: {{ run[4] }} &nbsp;|&nbsp; F1: {{ run[5] }} <br>
+        Train rows: {{ run[6] }}, Test rows: {{ run[7] }}, Date: {{ run[8].strftime('%Y-%m-%d %H:%M') }}
+    </p>
+
+    <p>
+        High risk: {{ counts.get('High', 0) }} &nbsp;|&nbsp;
+        Medium risk: {{ counts.get('Medium', 0) }} &nbsp;|&nbsp;
+        Low risk: {{ counts.get('Low', 0) }}
+    </p>
+
+    <form method="get">
+        Filter:
+        <select name="risk" onchange="this.form.submit()">
+            {% for r in ['All', 'High', 'Medium', 'Low'] %}
+            <option {% if r == risk %}selected{% endif %}>{{ r }}</option>
+            {% endfor %}
+        </select>
+    </form>
+    <br>
+
+    <table>
+        <tr>
+            <th>Customer</th><th>Contract</th><th>Tenure</th><th>Monthly</th>
+            <th>Real churn</th><th>Probability</th><th>Predicted</th><th>Risk</th>
+        </tr>
+        {% for c in customers %}
+        <tr>
+            <td><a href="/customer/{{ c[0] }}">{{ c[0] }}</a></td>
+            <td>{{ c[1] }}</td><td>{{ c[2] }}</td><td>{{ c[3] }}</td><td>{{ c[4] }}</td>
+            <td>{{ c[5] }}</td><td>{{ c[6] }}</td>
+            <td class="{{ c[7] }}">{{ c[7] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
