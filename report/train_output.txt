@@ -1,0 +1,18 @@
+read 7043 rows from PostgreSQL in 0.022 s
+accuracy : 0.7608
+precision: 0.5347
+recall   : 0.762
+f1 score : 0.6284
+confusion matrix [[TN FP] [FN TP]]:
+[[787 248]
+ [ 89 285]]
+
+most important features:
+tenure                     0.119699
+contract_Month-to-month    0.110746
+total_charges              0.108301
+monthly_charges            0.078381
+contract_Two year          0.061210
+dtype: float64
+
+saved 7043 predictions (run 2) in 1.338 s

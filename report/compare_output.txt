@@ -1,0 +1,3 @@
+size  -> table: 1576 kB, jsonb: 4552 kB
+read all      -> table: 16.8 ms, jsonb: 29.2 ms
+read 4 fields -> table: 5.4 ms, jsonb: 6.4 ms
