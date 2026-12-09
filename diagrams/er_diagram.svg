@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" font-family="Arial" font-size="13">
+<rect width="1000" height="560" fill="white"/>
+<text x="500" y="30" text-anchor="middle" font-size="20" font-weight="bold">Database Design (ER Diagram)</text>
+<g transform="translate(30,55)">
+<rect width="290" height="480" fill="white" stroke="#333"/><rect width="290" height="30" fill="#cfe2f3" stroke="#333"/>
+<text x="145" y="20" text-anchor="middle" font-weight="bold" font-size="15">customers</text>
+<text x="10" y="50"><tspan font-weight="bold">PK customer_id</tspan> VARCHAR(20)</text>
+<text x="10" y="72">gender VARCHAR(10)</text><text x="10" y="94">senior_citizen INTEGER</text>
+<text x="10" y="116">partner, dependents VARCHAR(5)</text><text x="10" y="138">tenure INTEGER</text>
+<text x="10" y="160">phone_service VARCHAR(5)</text><text x="10" y="182">multiple_lines VARCHAR(20)</text>
+<text x="10" y="204">internet_service VARCHAR(20)</text><text x="10" y="226">online_security VARCHAR(20)</text>
+<text x="10" y="248">online_backup VARCHAR(20)</text><text x="10" y="270">device_protection VARCHAR(20)</text>
+<text x="10" y="292">tech_support VARCHAR(20)</text><text x="10" y="314">streaming_tv VARCHAR(20)</text>
+<text x="10" y="336">streaming_movies VARCHAR(20)</text><text x="10" y="358">contract VARCHAR(20)</text>
+<text x="10" y="380">paperless_billing VARCHAR(5)</text><text x="10" y="402">payment_method VARCHAR(30)</text>
+<text x="10" y="424">monthly_charges NUMERIC(8,2)</text><text x="10" y="446">total_charges NUMERIC(10,2)</text>
+<text x="10" y="468">churn VARCHAR(5)</text>
+</g>
+<g transform="translate(400,170)">
+<rect width="270" height="210" fill="white" stroke="#333"/><rect width="270" height="30" fill="#fff2cc" stroke="#333"/>
+<text x="135" y="20" text-anchor="middle" font-weight="bold" font-size="15">predictions</text>
+<text x="10" y="50"><tspan font-weight="bold">PK id</tspan> SERIAL</text>
+<text x="10" y="74"><tspan font-weight="bold">FK customer_id</tspan> VARCHAR(20)</text>
+<text x="10" y="98"><tspan font-weight="bold">FK run_id</tspan> INTEGER</text>
+<text x="10" y="122">churn_probability NUMERIC(5,4)</text>
+<text x="10" y="146">predicted_churn VARCHAR(5)</text>
+<text x="10" y="170">risk_level VARCHAR(10)</text>
+<text x="10" y="194">created_at TIMESTAMP</text>
+</g>
+<g transform="translate(740,170)">
+<rect width="240" height="230" fill="white" stroke="#333"/><rect width="240" height="30" fill="#d9ead3" stroke="#333"/>
+<text x="120" y="20" text-anchor="middle" font-weight="bold" font-size="15">model_runs</text>
+<text x="10" y="50"><tspan font-weight="bold">PK run_id</tspan> SERIAL</text>
+<text x="10" y="74">model_name VARCHAR(50)</text><text x="10" y="98">accuracy NUMERIC(5,4)</text>
+<text x="10" y="122">precision_ NUMERIC(5,4)</text><text x="10" y="146">recall NUMERIC(5,4)</text>
+<text x="10" y="170">f1_score NUMERIC(5,4)</text><text x="10" y="194">train_rows, test_rows INTEGER</text>
+<text x="10" y="218">created_at TIMESTAMP</text>
+</g>
+<line x1="320" y1="240" x2="400" y2="240" stroke="#333" stroke-width="2"/>
+<text x="330" y="232">1</text><text x="385" y="232">N</text>
+<line x1="670" y1="265" x2="740" y2="265" stroke="#333" stroke-width="2"/>
+<text x="678" y="257">N</text><text x="728" y="257">1</text>
+<text x="535" y="430" text-anchor="middle" font-size="12" fill="#555">Indexes: idx_predictions_customer (customer_id), idx_predictions_run (run_id)</text>
+</svg>
