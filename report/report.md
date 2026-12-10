@@ -238,8 +238,8 @@ The `init.sql` file is mounted into `/docker-entrypoint-initdb.d/`, so PostgreSQ
 **Steps to run:**
 
 ```bash
-git clone <repository-link>
-cd churn-project
+git clone https://github.com/Abdelqkader/cmp307-project-240408933.git
+cd cmp307-project-240408933
 
 docker compose up -d                 # start PostgreSQL
 python3 -m venv venv
